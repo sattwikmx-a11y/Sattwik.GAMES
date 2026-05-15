@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #050816;
+    position: relative;
+}
+
+/* Animated Background Glow */
+
+.background-glow{
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(0,255,255,0.25), transparent 70%);
+    animation: rotateGlow 10s linear infinite;
+}
+
+@keyframes rotateGlow{
+
+    0%{
+        transform: rotate(0deg);
+    }
+
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+/* Main Box */
+
+.game-container{
+    position: relative;
+    z-index: 10;
+    width: 450px;
+    padding: 35px;
+    border-radius: 30px;
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow:
+    0 0 20px rgba(0,255,255,0.2),
+    0 0 50px rgba(0,255,255,0.1);
+}
+
+/* Heading */
+
+.logo{
+    color: #00ffff;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan,
+    0 0 40px cyan;
+}
+
+/* Tagline */
+
+.tagline{
+    color: #9ca3af;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* Status */
+
+.status{
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+/* Game Board */
+
+.board{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* Cell */
+
+.cell{
+    height: 110px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(0,255,255,0.4);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0,255,255,0.1);
+}
+
+.cell:hover{
+    transform: scale(1.07);
+    background: rgba(0,255,255,0.15);
+    box-shadow:
+    0 0 15px cyan,
+    0 0 30px cyan;
+}
+
+/* X Style */
+
+.cell.x{
+    color: #00ffff;
+    text-shadow:
+    0 0 10px cyan,
+    0 0 25px cyan;
+}
+
+/* O Style */
+
+.cell.o{
+    color: #ff2d75;
+    text-shadow:
+    0 0 10px #ff2d75,
+    0 0 25px #ff2d75;
+}
+
+/* Button */
+
+button{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #00ffff, #0077ff);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 2px;
+}
+
+button:hover{
+    transform: translateY(-3px);
+    box-shadow:
+    0 0 15px cyan,
+    0 0 30px cyan;
+}
+
+/* Responsive */
+
+@media(max-width: 500px){
+
+    .game-container{
+        width: 95%;
+        padding: 25px;
+    }
+
+    .cell{
+        height: 85px;
+        font-size: 2.2rem;
+    }
+
+    .logo{
+        font-size: 2rem;
+    }
+}
